@@ -11,13 +11,14 @@ Assignments and labs are grouped into numbered folders. Each folder contains the
 
 ```text
 assignments/assignment_01/
-labs/lab_01/ through labs/lab_07/
+labs/lab_01/ through labs/lab_08/
 ```
 
 - [Assignment 1](assignments/assignment_01/)
 - [Labs 1–5](labs/)
 - [Lab 6 source, brief, and dataset](labs/lab_06/)
 - [Lab 7 source and brief](labs/lab_07/)
+- [Lab 8 source, brief, and FASTA files](labs/lab_08/)
 
 ## Selected coursework
 
@@ -29,22 +30,25 @@ This is an academic coursework portfolio. The scripts and data files are grouped
 | Lab 5 | DNA base validation, transcription, codon translation, and assertion-based function checks | [Source](labs/lab_05/dna_transcription_translation.py) · [Brief](labs/lab_05/lab_05_brief.pdf) |
 | Lab 6 | TSV inspection, missing-value handling, filters, and genome metadata summaries with pandas | [Source](labs/lab_06/eukaryotes_analysis.py) · [Dataset](labs/lab_06/data/eukaryotes.tsv) · [Brief](labs/lab_06/lab_06_brief.pdf) |
 | Lab 7 | Regular-expression matching over accession-like strings | [Source](labs/lab_07/accession_name_patterns.py) · [Brief](labs/lab_07/lab_07_brief.pdf) |
+| Lab 8 | FASTA parsing, protein length summaries, and sequence filtering with Biopython | [Source](labs/lab_08/filter_proteins.py) · [Input](labs/lab_08/data/ProteinFasta.fasta) · [Saved output](labs/lab_08/output/FilteredProteinFasta.fasta) · [Brief](labs/lab_08/lab_08_brief.pdf) |
 
 ## Running the Scripts
 
-Use Python 3. The scripts use the standard library except Lab 6, which requires pandas. From the repository root:
+Use Python 3. Lab 6 requires pandas and Lab 8 requires Biopython. Install the packages you need:
+
+```bash
+python -m pip install pandas     # Lab 6
+python -m pip install biopython  # Lab 8
+```
+
+Run individual scripts from the repository root:
 
 ```bash
 python assignments/assignment_01/assignment_01_calc_daltons.py
 python labs/lab_05/dna_transcription_translation.py
 python labs/lab_06/eukaryotes_analysis.py
 python labs/lab_07/accession_name_patterns.py
-```
-
-Install the Lab 6 dependency if needed:
-
-```bash
-python -m pip install pandas
+python labs/lab_08/filter_proteins.py
 ```
 
 Lab 6 reads `labs/lab_06/data/eukaryotes.tsv` by default; an alternate TSV path can be supplied as the first command-line argument.
@@ -646,6 +650,32 @@ Each criterion is processed separately. The script uses `re.search()` to test ea
 - Iterating through a list and conditional matching
 
 ---
+
+## 🧪 Lab 8: Protein FASTA Filtering with Biopython
+
+**Files:** [Python source](labs/lab_08/filter_proteins.py) · [Lab brief](labs/lab_08/lab_08_brief.pdf) · [Input FASTA](labs/lab_08/data/ProteinFasta.fasta) · [Saved output](labs/lab_08/output/FilteredProteinFasta.fasta)
+
+#### Objective
+
+Summarize a collection of protein sequences and export records longer than 10 amino acids to a separate FASTA file.
+
+#### Methodology
+
+1. Parse the input with `Bio.SeqIO` and display each record’s identifier, sequence, and length.
+2. Count the records, inspect the first and last entries, and sum the sequence lengths.
+3. Retain records with more than 10 amino acids, append `_filtered` to each identifier, and write the selected records with `SeqIO.write()`.
+
+#### Results
+
+All 40 input sequences are 23 amino acids long, for a total of 920 amino acids. Every sequence exceeds the threshold, so the saved output contains all 40 records.
+
+The saved FASTA includes descriptive text after the identifiers. Running the script writes a new file at `labs/lab_08/output/filtered_proteins.fasta` with only the updated identifiers in the headers.
+
+#### Programming Concepts
+
+- Reading and writing FASTA records with Biopython
+- Iterating over records and accumulating sequence lengths
+- Filtering by length and updating record identifiers
 
 ---
 
